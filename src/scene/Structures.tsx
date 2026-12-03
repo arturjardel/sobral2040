@@ -395,14 +395,15 @@ export function Structures({ world }: StructuresProps) {
         </mesh>
       </group>
 
-      {/* ===================== 5. POLO UNIVERSITÁRIO (AO SUL DO VLT) ===================== */}
-      <group position={[1.45, 0.3, 4.55]}>
+      {/* ===================== 5. POLO UNIVERSITÁRIO (AO SUL DO VLT — COM FOLGA DA AVENIDA) ===================== */}
+      <group position={[2.05, 0.3, 4.55]}>
         <mesh receiveShadow position={[0, 0.02, 0]}>
-          <boxGeometry args={[3.1, 0.05, 2.25]} />
+          <boxGeometry args={[2.75, 0.05, 2.2]} />
           <meshStandardMaterial color="#d8d4cb" roughness={0.88} />
         </mesh>
-        <mesh castShadow receiveShadow position={[-0.75, 0.45, -0.25]}>
-          <boxGeometry args={[1.18, 0.86, 0.78]} />
+        {/* Bloco 1 + telhado */}
+        <mesh castShadow receiveShadow position={[-0.65, 0.45, -0.25]}>
+          <boxGeometry args={[1.05, 0.86, 0.74]} />
           <meshStandardMaterial
             map={facadeModern.map}
             roughnessMap={facadeModern.roughnessMap}
@@ -410,8 +411,13 @@ export function Structures({ world }: StructuresProps) {
             metalness={0.2}
           />
         </mesh>
-        <mesh castShadow receiveShadow position={[0.72, 0.56, -0.25]}>
-          <boxGeometry args={[1.15, 1.08, 0.78]} />
+        <mesh castShadow position={[-0.65, 0.91, -0.25]}>
+          <boxGeometry args={[1.09, 0.06, 0.78]} />
+          <meshStandardMaterial color="#e5e0d8" roughness={0.82} />
+        </mesh>
+        {/* Bloco 2 + telhado */}
+        <mesh castShadow receiveShadow position={[0.65, 0.56, -0.25]}>
+          <boxGeometry args={[1.05, 1.08, 0.74]} />
           <meshStandardMaterial
             map={facadeModern.map}
             roughnessMap={facadeModern.roughnessMap}
@@ -420,9 +426,18 @@ export function Structures({ world }: StructuresProps) {
             metalness={0.28}
           />
         </mesh>
-        <mesh castShadow receiveShadow position={[0, 0.3, 0.58]}>
-          <boxGeometry args={[2.35, 0.56, 0.52]} />
+        <mesh castShadow position={[0.65, 1.13, -0.25]}>
+          <boxGeometry args={[1.09, 0.06, 0.78]} />
+          <meshStandardMaterial color="#dce6f2" roughness={0.78} />
+        </mesh>
+        {/* Bloco frontal + telhado */}
+        <mesh castShadow receiveShadow position={[0, 0.3, 0.56]}>
+          <boxGeometry args={[2.15, 0.56, 0.48]} />
           <meshStandardMaterial map={facadeSand.map} roughness={0.75} />
+        </mesh>
+        <mesh castShadow position={[0, 0.61, 0.56]}>
+          <boxGeometry args={[2.19, 0.06, 0.52]} />
+          <meshStandardMaterial color="#e5e0d8" roughness={0.82} />
         </mesh>
       </group>
 
