@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { WorldState } from '../types/scenario';
 import { getTerrainHeight } from './TerrainBase';
+import { SobralLandmarks } from './SobralLandmarks';
 import {
   createBuildingFacadeTextures,
   createSolarPanelTexture,
@@ -202,6 +203,7 @@ export function Structures({ world }: StructuresProps) {
   return (
     <group>
       <TrafficCars />
+      <SobralLandmarks />
 
       {/* ===================== 1. PARQUE SOLAR & EÓLICO ===================== */}
       <group position={[-2.4, 0.32, -4.2]}>
@@ -226,21 +228,20 @@ export function Structures({ world }: StructuresProps) {
       {world.renewableLevel >= 2 && <WindTurbine x={-3.3} z={-5.4} />}
       {world.renewableLevel >= 3 && <WindTurbine x={-6.6} z={-2.8} />}
 
-      {/* ===================== 2. CENTRO URBANO + ARCO CURVO REAL ===================== */}
-      <group position={[-2.1, 0.3, -2.0]}>
+      {/* ===================== 2. EDIFÍCIOS MODERNOS DO CENTRO ===================== */}
+      <group position={[0.75, 0.3, -3.55]}>
         {/* Quarteirão pavimentado */}
         <mesh receiveShadow position={[0, 0.015, 0]}>
-          <boxGeometry args={[3.1, 0.04, 2.7]} />
+          <boxGeometry args={[2.5, 0.04, 1.85]} />
           <meshStandardMaterial color="#cbc4b8" roughness={0.92} />
         </mesh>
 
-        {/* Prédios com fachadas PBR e platibandas */}
+        {/* Prédios modernos com fachadas PBR e platibandas */}
         {[
-          { pos: [-0.95, 0.75, -0.75], size: [0.76, 1.5, 0.76], tex: facadeSand },
-          { pos: [-0.02, 1.05, -0.82], size: [0.74, 2.1, 0.74], tex: facadeModern },
-          { pos: [0.88, 0.62, -0.72], size: [0.8, 1.24, 0.72], tex: facadeTerracotta },
-          { pos: [-0.95, 0.5, 0.52], size: [0.82, 1.0, 0.7], tex: facadeTerracotta },
-          { pos: [0.92, 0.45, 0.58], size: [0.74, 0.9, 0.68], tex: facadeSand }
+          { pos: [-0.75, 0.75, -0.35], size: [0.72, 1.5, 0.72], tex: facadeSand },
+          { pos: [0.1, 1.05, -0.38], size: [0.74, 2.1, 0.74], tex: facadeModern },
+          { pos: [0.9, 0.62, -0.32], size: [0.74, 1.24, 0.68], tex: facadeTerracotta },
+          { pos: [-0.45, 0.48, 0.48], size: [0.76, 0.96, 0.64], tex: facadeSand }
         ].map((b, i) => (
           <group key={i} position={b.pos as [number, number, number]}>
             <mesh castShadow receiveShadow>
@@ -264,25 +265,9 @@ export function Structures({ world }: StructuresProps) {
           </group>
         ))}
 
-        {/* Arco Monumental Curvo (Arco de Sobral estilizado) */}
-        <group position={[0.02, 0.04, 0.55]}>
-          <mesh castShadow position={[-0.28, 0.3, 0]}>
-            <boxGeometry args={[0.14, 0.6, 0.18]} />
-            <meshStandardMaterial color="#f5f1e8" roughness={0.65} />
-          </mesh>
-          <mesh castShadow position={[0.28, 0.3, 0]}>
-            <boxGeometry args={[0.14, 0.6, 0.18]} />
-            <meshStandardMaterial color="#f5f1e8" roughness={0.65} />
-          </mesh>
-          <mesh castShadow position={[0, 0.58, 0]}>
-            <torusGeometry args={[0.28, 0.085, 12, 24, Math.PI]} />
-            <meshStandardMaterial color="#f5f1e8" roughness={0.65} />
-          </mesh>
-        </group>
-
         {/* Outdoors de Greenwashing se adNoise === true */}
         {world.adNoise && (
-          <group position={[0.88, 1.5, -0.72]}>
+          <group position={[0.9, 1.5, -0.32]}>
             <mesh castShadow position={[0, 0.25, 0]}>
               <boxGeometry args={[1.15, 0.48, 0.06]} />
               <meshStandardMaterial color="#be185d" emissive="#db2777" emissiveIntensity={0.45} roughness={0.25} />
