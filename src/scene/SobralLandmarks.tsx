@@ -273,17 +273,42 @@ function VltDeSobral() {
   });
 
   return (
-    <group position={[0, 0.31, trackZ]}>
-      {/* Lastro / faixa dos trilhos */}
-      <mesh receiveShadow position={[0, 0.008, 0]}>
-        <boxGeometry args={[14.4, 0.02, 0.36]} />
+    <group position={[0, 0.305, trackZ]}>
+      {/* Lastro / faixa dos trilhos indo de borda a borda (abaixo do asfalto na passagem de nível) */}
+      <mesh receiveShadow position={[-4.2, 0.006, 0]}>
+        <boxGeometry args={[7.4, 0.016, 0.34]} />
         <meshStandardMaterial color="#8a8278" roughness={0.95} />
       </mesh>
-      {/* Dois trilhos metálicos paralelos */}
+      <mesh receiveShadow position={[4.1, 0.006, 0]}>
+        <boxGeometry args={[7.6, 0.016, 0.34]} />
+        <meshStandardMaterial color="#8a8278" roughness={0.95} />
+      </mesh>
+
+      {/* Passagem de Nível limpa no cruzamento com a Avenida Norte-Sul (x = -0.1) */}
+      <mesh receiveShadow position={[-0.1, 0.016, 0]}>
+        <boxGeometry args={[0.74, 0.012, 0.42]} />
+        <meshStandardMaterial color="#5c6168" roughness={0.85} />
+      </mesh>
+      {[-0.56, 0.36].map((xPost, idx) => (
+        <mesh key={idx} castShadow position={[xPost, 0.14, -0.26]}>
+          <cylinderGeometry args={[0.022, 0.022, 0.28, 6]} />
+          <meshStandardMaterial color="#eab308" roughness={0.5} />
+        </mesh>
+      ))}
+
+      {/* Dois trilhos metálicos paralelos de ponta a ponta */}
       {[-0.08, 0.08].map((zOff, i) => (
         <mesh key={i} position={[0, 0.024, zOff]}>
-          <boxGeometry args={[14.4, 0.015, 0.02]} />
+          <boxGeometry args={[15.8, 0.012, 0.02]} />
           <meshStandardMaterial color="#cbd5e1" metalness={0.75} roughness={0.3} />
+        </mesh>
+      ))}
+
+      {/* Batentes ferroviários nas duas extremidades */}
+      {[-7.85, 7.85].map((xEnd, idx) => (
+        <mesh key={idx} castShadow position={[xEnd, 0.07, 0]}>
+          <boxGeometry args={[0.08, 0.12, 0.34]} />
+          <meshStandardMaterial color="#b83232" roughness={0.6} />
         </mesh>
       ))}
 

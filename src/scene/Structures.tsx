@@ -68,16 +68,19 @@ function TrafficCars() {
   useFrame((state) => {
     const t = state.clock.elapsedTime;
     if (car1.current) {
-      const z = -5.1 + ((t * 1.1) % 10.2);
-      car1.current.position.set(-0.26, 0.37, z);
+      // Faixa oeste da Avenida Norte-Sul (z = -5.4 .. +5.6, 100% sobre asfalto + ponte)
+      const z = -5.2 + ((t * 1.1) % 10.6);
+      car1.current.position.set(-0.26, 0.38, z);
     }
     if (car2.current) {
-      const z = 5.1 - ((t * 0.95 + 3.2) % 10.2);
-      car2.current.position.set(0.06, 0.37, z);
+      // Faixa leste da Avenida Norte-Sul
+      const z = 5.4 - ((t * 0.95 + 3.2) % 10.6);
+      car2.current.position.set(0.06, 0.38, z);
     }
     if (car3.current) {
-      const x = 0.25 + ((t * 0.85) % 3.2);
-      car3.current.position.set(x, 0.37, -2.55);
+      // Av. Leste-Oeste (x = 0.35 .. 2.95, sem nunca invadir o terreno do Data Center)
+      const x = 0.35 + ((t * 0.75) % 2.6);
+      car3.current.position.set(x, 0.38, -2.55);
     }
   });
 
@@ -224,9 +227,9 @@ export function Structures({ world }: StructuresProps) {
           );
         })}
       </group>
-      {world.renewableLevel >= 1 && <WindTurbine x={-5.6} z={-4.8} />}
-      {world.renewableLevel >= 2 && <WindTurbine x={-4.4} z={-5.7} />}
-      {world.renewableLevel >= 3 && <WindTurbine x={-6.8} z={-3.4} />}
+      {world.renewableLevel >= 1 && <WindTurbine x={-6.3} z={-5.4} />}
+      {world.renewableLevel >= 2 && <WindTurbine x={-4.8} z={-6.0} />}
+      {world.renewableLevel >= 3 && <WindTurbine x={-7.1} z={-3.8} />}
 
       {/* ===================== 2. EDIFÍCIOS MODERNOS DO CENTRO ===================== */}
       <group position={[1.55, 0.3, -4.25]}>

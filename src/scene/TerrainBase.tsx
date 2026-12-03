@@ -17,30 +17,28 @@ export function getRiverCenterZ(x: number): number {
   return 0.55 + Math.sin(x * 0.32) * 0.72 + Math.cos(x * 0.14) * 0.25;
 }
 
-/** Função de elevação do terreno (heightmap contínuo) */
+/** Função de elevação do terreno (heightmap contínuo com platô urbano nivelado) */
 export function getTerrainHeight(x: number, z: number): number {
-  // 1. Serra da Ibiapaba / Meruoca (Noroeste)
-  const dxHill1 = x + 5.4;
-  const dzHill1 = z + 4.8;
-  const hill1 = 2.15 * Math.exp(-(dxHill1 * dxHill1 * 0.14 + dzHill1 * dzHill1 * 0.18));
+  // 1. Serra da Meruoca concentrada no extremo Noroeste (sem invadir Igreja da Sé nem Casario)
+  const dxHill1 = x + 6.3;
+  const dzHill1 = z + 5.4;
+  const hill1 = 2.25 * Math.exp(-(dxHill1 * dxHill1 * 0.34 + dzHill1 * dzHill1 * 0.36));
 
-  const dxHill2 = x + 3.1;
-  const dzHill2 = z + 5.6;
-  const hill2 = 1.25 * Math.exp(-(dxHill2 * dxHill2 * 0.22 + dzHill2 * dzHill2 * 0.25));
+  const dxHill2 = x + 4.8;
+  const dzHill2 = z + 6.0;
+  const hill2 = 1.35 * Math.exp(-(dxHill2 * dxHill2 * 0.45 + dzHill2 * dzHill2 * 0.48));
 
-  const dxHill3 = x + 6.8;
-  const dzHill3 = z + 2.6;
-  const hill3 = 1.05 * Math.exp(-(dxHill3 * dxHill3 * 0.28 + dzHill3 * dzHill3 * 0.26));
+  const dxHill3 = x + 7.1;
+  const dzHill3 = z + 3.8;
+  const hill3 = 1.15 * Math.exp(-(dxHill3 * dxHill3 * 0.48 + dzHill3 * dzHill3 * 0.45));
 
   // 2. Vale escavado do Rio Acaraú
   const riverZ = getRiverCenterZ(x);
   const distRiver = Math.abs(z - riverZ);
   const riverCarve = -0.68 * Math.exp(-(distRiver * distRiver) / 0.85);
 
-  // 3. Micro-ondulação natural fora dos platôs urbanos
-  const micro = (Math.sin(x * 0.75) * Math.cos(z * 0.65)) * 0.045;
-
-  return 0.28 + hill1 + hill2 + hill3 + riverCarve + micro;
+  // 3. Platô urbano limpo (micro-ondulação zerada nas áreas planas de construção)
+  return 0.28 + hill1 + hill2 + hill3 + riverCarve;
 }
 
 const TREE_POSITIONS: [number, number, number][] = [
@@ -138,9 +136,9 @@ export function TerrainBase({ world }: TerrainBaseProps) {
     return geo;
   }, []);
 
-  // Geometria sinuosa da lâmina d'água acompanhando a curva do rio
+  // Geometria sinuosa da lâmina d'água acompanhando a curva do rio (ajustada à borda)
   const riverGeo = useMemo(() => {
-    const geo = new THREE.PlaneGeometry(16.02, 2.35, 64, 8);
+    const geo = new THREE.PlaneGeometry(15.96, 2.2, 64, 8);
     geo.rotateX(-Math.PI / 2);
     const pos = geo.attributes.position;
     for (let i = 0; i < pos.count; i++) {
@@ -193,13 +191,13 @@ export function TerrainBase({ world }: TerrainBaseProps) {
 
   return (
     <group>
-      {/* Plinto arquitetônico / corte geológico refinado */}
+      {/* Plinto arquitetônico / corte geológico alinhado exatamente à borda 16x14 */}
       <mesh receiveShadow position={[0, -0.78, 0]}>
-        <boxGeometry args={[15.95, 1.05, 13.95]} />
+        <boxGeometry args={[16.02, 1.05, 14.02]} />
         <meshStandardMaterial color="#4e4741" roughness={0.95} />
       </mesh>
       <mesh receiveShadow position={[0, -0.18, 0]}>
-        <boxGeometry args={[15.98, 0.25, 13.98]} />
+        <boxGeometry args={[16.04, 0.25, 14.04]} />
         <meshStandardMaterial color="#7a6856" roughness={0.92} />
       </mesh>
 
@@ -233,17 +231,18 @@ export function TerrainBase({ world }: TerrainBaseProps) {
         />
       </mesh>
 
-      {/* Malha Viária Principal (Avenida Norte-Sul + Avenida Leste-Oeste) */}
-      <mesh receiveShadow position={[-0.1, 0.315, -3.1]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[0.68, 5.0]} />
+      {/* Malha Viária Principal (100% nivelada e sem invadir o Data Center) */}
+      <mesh receiveShadow position={[-0.1, 0.322, -3.15]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[0.68, 5.1]} />
         <meshStandardMaterial map={roadTex} roughness={0.88} />
       </mesh>
-      <mesh receiveShadow position={[-0.1, 0.315, 3.85]} rotation={[-Math.PI / 2, 0, 0]}>
+      <mesh receiveShadow position={[-0.1, 0.322, 3.85]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[0.68, 4.4]} />
         <meshStandardMaterial map={roadTex} roughness={0.88} />
       </mesh>
-      <mesh receiveShadow position={[1.9, 0.315, -2.55]} rotation={[-Math.PI / 2, 0, Math.PI / 2]}>
-        <planeGeometry args={[0.62, 3.6]} />
+      {/* Av. Leste-Oeste para exatamente na entrada do terreno do Data Center (x=3.22) */}
+      <mesh receiveShadow position={[1.72, 0.321, -2.55]} rotation={[-Math.PI / 2, 0, Math.PI / 2]}>
+        <planeGeometry args={[0.62, 3.0]} />
         <meshStandardMaterial map={roadTex} roughness={0.88} />
       </mesh>
 
