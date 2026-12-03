@@ -68,15 +68,15 @@ function TrafficCars() {
   useFrame((state) => {
     const t = state.clock.elapsedTime;
     if (car1.current) {
-      const z = -4.2 + ((t * 1.1) % 8.8);
-      car1.current.position.set(-0.52, 0.37, z);
+      const z = -5.1 + ((t * 1.1) % 10.2);
+      car1.current.position.set(-0.26, 0.37, z);
     }
     if (car2.current) {
-      const z = 4.6 - ((t * 0.95 + 3.2) % 8.8);
-      car2.current.position.set(-0.18, 0.37, z);
+      const z = 5.1 - ((t * 0.95 + 3.2) % 10.2);
+      car2.current.position.set(0.06, 0.37, z);
     }
     if (car3.current) {
-      const x = -0.1 + ((t * 0.85) % 4.3);
+      const x = 0.25 + ((t * 0.85) % 3.2);
       car3.current.position.set(x, 0.37, -2.55);
     }
   });
@@ -206,12 +206,12 @@ export function Structures({ world }: StructuresProps) {
       <SobralLandmarks />
 
       {/* ===================== 1. PARQUE SOLAR & EÓLICO ===================== */}
-      <group position={[-2.4, 0.32, -4.2]}>
+      <group position={[-2.9, 0.32, -5.5]}>
         {Array.from({ length: world.renewableLevel * 3 }).map((_, idx) => {
           const col = idx % 3;
           const row = Math.floor(idx / 3);
           return (
-            <group key={idx} position={[col * 0.72, 0, row * 0.58]}>
+            <group key={idx} position={[col * 0.72, 0, row * 0.56]}>
               <mesh castShadow position={[0, 0.09, 0]}>
                 <cylinderGeometry args={[0.025, 0.025, 0.18, 6]} />
                 <meshStandardMaterial color="#64748b" metalness={0.6} roughness={0.4} />
@@ -224,12 +224,12 @@ export function Structures({ world }: StructuresProps) {
           );
         })}
       </group>
-      {world.renewableLevel >= 1 && <WindTurbine x={-5.3} z={-4.6} />}
-      {world.renewableLevel >= 2 && <WindTurbine x={-3.3} z={-5.4} />}
-      {world.renewableLevel >= 3 && <WindTurbine x={-6.6} z={-2.8} />}
+      {world.renewableLevel >= 1 && <WindTurbine x={-5.6} z={-4.8} />}
+      {world.renewableLevel >= 2 && <WindTurbine x={-4.4} z={-5.7} />}
+      {world.renewableLevel >= 3 && <WindTurbine x={-6.8} z={-3.4} />}
 
       {/* ===================== 2. EDIFÍCIOS MODERNOS DO CENTRO ===================== */}
-      <group position={[0.75, 0.3, -3.55]}>
+      <group position={[1.55, 0.3, -4.25]}>
         {/* Quarteirão pavimentado */}
         <mesh receiveShadow position={[0, 0.015, 0]}>
           <boxGeometry args={[2.5, 0.04, 1.85]} />
@@ -277,7 +277,7 @@ export function Structures({ world }: StructuresProps) {
       </group>
 
       {/* ===================== 3. COMPLEXO DE DADOS (3 NÍVEIS REALISTAS) ===================== */}
-      <group position={[4.5, 0.3, -2.8]}>
+      <group position={[5.2, 0.3, -3.2]}>
         {world.industryLevel === 0 && (
           <group>
             <mesh receiveShadow position={[0, 0.02, 0]}>
@@ -366,10 +366,10 @@ export function Structures({ world }: StructuresProps) {
         )}
       </group>
 
-      <VaporPlume active={world.industryLevel === 2} origin={[5.8, 2.15, -2.9]} />
+      <VaporPlume active={world.industryLevel === 2} origin={[6.5, 2.15, -3.3]} />
 
-      {/* ===================== 4. ZONA AGRÍCOLA (SUDOESTE) ===================== */}
-      <group position={[-4.5, 0.3, 3.8]}>
+      {/* ===================== 4. ZONA AGRÍCOLA (SUDOESTE — AO SUL DO VLT) ===================== */}
+      <group position={[-4.6, 0.3, 4.55]}>
         {[0, 1, 2, 3].map((row) => (
           <mesh key={row} receiveShadow position={[0, 0.06, (row - 1.5) * 0.62]}>
             <boxGeometry args={[2.9, 0.11, 0.46]} />
@@ -392,8 +392,8 @@ export function Structures({ world }: StructuresProps) {
         </mesh>
       </group>
 
-      {/* ===================== 5. POLO UNIVERSITÁRIO ===================== */}
-      <group position={[0.9, 0.3, 3.6]}>
+      {/* ===================== 5. POLO UNIVERSITÁRIO (AO SUL DO VLT) ===================== */}
+      <group position={[1.45, 0.3, 4.55]}>
         <mesh receiveShadow position={[0, 0.02, 0]}>
           <boxGeometry args={[3.1, 0.05, 2.25]} />
           <meshStandardMaterial color="#d8d4cb" roughness={0.88} />
@@ -424,7 +424,7 @@ export function Structures({ world }: StructuresProps) {
       </group>
 
       {/* ===================== 6. ZONA DE RESÍDUOS / ECONOMIA CIRCULAR ===================== */}
-      <group position={[4.8, 0.3, 3.6]}>
+      <group position={[5.25, 0.3, 4.55]}>
         {world.wasteLevel === 0 && (
           <group>
             <mesh receiveShadow position={[0, 0.03, 0]}>

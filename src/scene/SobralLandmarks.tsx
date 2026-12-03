@@ -201,24 +201,24 @@ function MargemEsquerda({ position }: { position: [number, number, number] }) {
     <group position={position}>
       {/* Calçadão linear */}
       <mesh receiveShadow position={[0, 0.02, 0]}>
-        <boxGeometry args={[4.2, 0.05, 0.75]} />
+        <boxGeometry args={[3.4, 0.05, 0.62]} />
         <meshStandardMaterial color="#d9d2c5" roughness={0.88} />
       </mesh>
       {/* Concha acústica / Anfiteatro */}
-      <group position={[0.4, 0.04, -0.05]}>
+      <group position={[0.3, 0.04, -0.04]}>
         <mesh receiveShadow position={[0, 0.03, 0]}>
-          <cylinderGeometry args={[0.42, 0.46, 0.06, 16, 1, false, 0, Math.PI]} />
+          <cylinderGeometry args={[0.38, 0.42, 0.06, 16, 1, false, 0, Math.PI]} />
           <meshStandardMaterial color="#c4bcb0" roughness={0.85} />
         </mesh>
-        <mesh castShadow position={[0, 0.16, -0.12]} rotation={[0.25, 0, 0]}>
-          <sphereGeometry args={[0.32, 16, 12, 0, Math.PI, 0, Math.PI / 2]} />
+        <mesh castShadow position={[0, 0.15, -0.1]} rotation={[0.25, 0, 0]}>
+          <sphereGeometry args={[0.28, 16, 12, 0, Math.PI, 0, Math.PI / 2]} />
           <meshStandardMaterial color="#f5f2eb" roughness={0.45} side={THREE.DoubleSide} />
         </mesh>
       </group>
       {/* Palmeiras na orla */}
-      <PalmTree position={[-1.6, 0.02, 0.12]} scale={0.78} />
-      <PalmTree position={[-0.6, 0.02, 0.15]} scale={0.82} />
-      <PalmTree position={[1.45, 0.02, 0.12]} scale={0.8} />
+      <PalmTree position={[-1.35, 0.02, 0.1]} scale={0.78} />
+      <PalmTree position={[-0.55, 0.02, 0.12]} scale={0.82} />
+      <PalmTree position={[1.25, 0.02, 0.1]} scale={0.8} />
     </group>
   );
 }
@@ -263,11 +263,11 @@ function CasarioHistorico({ position }: { position: [number, number, number] }) 
  */
 function VltDeSobral() {
   const trainRef = useRef<THREE.Group>(null);
-  const trackZ = 2.08;
+  const trackZ = 2.62;
 
   useFrame((state) => {
     if (!trainRef.current) return;
-    // Vai e volta suave ao longo da linha Leste-Oeste de Sobral
+    // Vai e volta suave ao longo da linha Leste-Oeste de Sobral (100% em terra firme ao sul do rio)
     const cycle = Math.sin(state.clock.elapsedTime * 0.32);
     trainRef.current.position.x = cycle * 5.6;
   });
@@ -287,9 +287,9 @@ function VltDeSobral() {
         </mesh>
       ))}
 
-      {/* Duas Estações do VLT (Boulevard / Campus) */}
-      {[-3.2, 1.9].map((xPos, i) => (
-        <group key={i} position={[xPos, 0.02, -0.32]}>
+      {/* Duas Estações do VLT (posicionadas com folga da Avenida x=-0.1) */}
+      {[-2.4, 2.4].map((xPos, i) => (
+        <group key={i} position={[xPos, 0.02, 0.34]}>
           <mesh receiveShadow position={[0, 0.04, 0]}>
             <boxGeometry args={[1.15, 0.08, 0.28]} />
             <meshStandardMaterial color="#d8d4cc" roughness={0.85} />
@@ -345,22 +345,22 @@ function VltDeSobral() {
 export function SobralLandmarks() {
   return (
     <group>
-      {/* Arco de Nossa Senhora de Fátima + Boulevard */}
-      <ArcoDeSobral position={[-1.95, 0.3, -1.25]} />
+      {/* Arco de Nossa Senhora de Fátima + Boulevard (folga limpa da Sé e da Avenida) */}
+      <ArcoDeSobral position={[-1.95, 0.3, -1.78]} />
 
-      {/* Igreja da Sé voltada para a Margem Esquerda */}
-      <IgrejaDaSe position={[-3.35, 0.3, -1.55]} />
+      {/* Igreja da Sé (a oeste do Arco, voltada para a Margem Esquerda) */}
+      <IgrejaDaSe position={[-4.25, 0.3, -1.85]} />
 
-      {/* Museu do Eclipse (Praça do Patrocínio) */}
-      <MuseuDoEclipse position={[1.45, 0.3, -1.55]} />
+      {/* Museu do Eclipse (ao sul da Av. Leste-Oeste e ao norte do Rio) */}
+      <MuseuDoEclipse position={[1.55, 0.3, -1.35]} />
 
-      {/* Casario Histórico IPHAN */}
-      <CasarioHistorico position={[-2.15, 0.3, -3.15]} />
+      {/* Casario Histórico IPHAN (entre o Arco e o Parque Solar) */}
+      <CasarioHistorico position={[-2.2, 0.3, -3.45]} />
 
-      {/* Margem Esquerda do Rio Acaraú (calçadão + anfiteatro) */}
-      <MargemEsquerda position={[-2.4, 0.28, -0.38]} />
+      {/* Margem Esquerda do Rio Acaraú (calçadão + anfiteatro na beira norte do rio) */}
+      <MargemEsquerda position={[-2.65, 0.28, -0.74]} />
 
-      {/* VLT de Sobral circulando nos trilhos */}
+      {/* VLT de Sobral circulando nos trilhos (em terra firme ao sul do rio) */}
       <VltDeSobral />
     </group>
   );
