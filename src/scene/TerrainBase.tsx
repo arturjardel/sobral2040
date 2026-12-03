@@ -136,6 +136,55 @@ export function TerrainBase({ world }: TerrainBaseProps) {
     return geo;
   }, []);
 
+  // Paredes laterais sólidas (corte geológico fechado acompanhando o relevo do morro e do rio!)
+  const skirtGeo = useMemo(() => {
+    const positions: number[] = [];
+    const baseY = -1.3;
+    const segX = 80;
+    const segZ = 70;
+
+    const pushQuad = (
+      x1: number, y1: number, z1: number,
+      x2: number, y2: number, z2: number
+    ) => {
+      // Dois triângulos formando a parede do topo (y1,y2) até a base (baseY)
+      positions.push(
+        x1, y1, z1,   x1, baseY, z1,   x2, baseY, z2,
+        x1, y1, z1,   x2, baseY, z2,   x2, y2, z2
+      );
+    };
+
+    // Borda Oeste (x = -8, z de -7 a +7)
+    for (let i = 0; i < segZ; i++) {
+      const z1 = -7 + (i / segZ) * 14;
+      const z2 = -7 + ((i + 1) / segZ) * 14;
+      pushQuad(-8, getTerrainHeight(-8, z1), z1, -8, getTerrainHeight(-8, z2), z2);
+    }
+    // Borda Leste (x = +8, z de +7 a -7)
+    for (let i = 0; i < segZ; i++) {
+      const z1 = 7 - (i / segZ) * 14;
+      const z2 = 7 - ((i + 1) / segZ) * 14;
+      pushQuad(8, getTerrainHeight(8, z1), z1, 8, getTerrainHeight(8, z2), z2);
+    }
+    // Borda Norte (z = -7, x de +8 a -8)
+    for (let i = 0; i < segX; i++) {
+      const x1 = 8 - (i / segX) * 16;
+      const x2 = 8 - ((i + 1) / segX) * 16;
+      pushQuad(x1, getTerrainHeight(x1, -7), -7, x2, getTerrainHeight(x2, -7), -7);
+    }
+    // Borda Sul (z = +7, x de -8 a +8)
+    for (let i = 0; i < segX; i++) {
+      const x1 = -8 + (i / segX) * 16;
+      const x2 = -8 + ((i + 1) / segX) * 16;
+      pushQuad(x1, getTerrainHeight(x1, 7), 7, x2, getTerrainHeight(x2, 7), 7);
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.computeVertexNormals();
+    return geo;
+  }, []);
+
   // Geometria sinuosa da lâmina d'água acompanhando a curva do rio (ajustada à borda)
   const riverGeo = useMemo(() => {
     const geo = new THREE.PlaneGeometry(15.96, 2.2, 64, 8);
@@ -191,14 +240,14 @@ export function TerrainBase({ world }: TerrainBaseProps) {
 
   return (
     <group>
-      {/* Plinto arquitetônico / corte geológico alinhado exatamente à borda 16x14 */}
-      <mesh receiveShadow position={[0, -0.78, 0]}>
-        <boxGeometry args={[16.02, 1.05, 14.02]} />
-        <meshStandardMaterial color="#4e4741" roughness={0.95} />
+      {/* Corte geológico sólido acompanhando 100% o relevo do morro e do vale do rio */}
+      <mesh geometry={skirtGeo} receiveShadow castShadow>
+        <meshStandardMaterial color="#6e5d4e" roughness={0.94} side={THREE.DoubleSide} />
       </mesh>
-      <mesh receiveShadow position={[0, -0.18, 0]}>
-        <boxGeometry args={[16.04, 0.25, 14.04]} />
-        <meshStandardMaterial color="#7a6856" roughness={0.92} />
+      {/* Fundo fechado da maquete */}
+      <mesh position={[0, -1.3, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[16, 14]} />
+        <meshStandardMaterial color="#3f3a35" roughness={0.95} />
       </mesh>
 
       {/* Terreno contínuo com relevo e textura PBR */}
